@@ -53,9 +53,10 @@ const Page = () => {
                 src="/Voicelytics-video.mp4"
                 aria-label="Voicelytics product video"
                 controls
+                muted
                 preload="metadata"
                 className="w-full h-full object-contain"
-                muted={true}
+                
               />
             </div>
           </InfiniteScroller>
