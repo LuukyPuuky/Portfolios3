@@ -41,6 +41,17 @@ const PROJECTS: Projects[] = [
     category: "Web Development",
     year: 2025,
   },
+  {
+    id: "voicelytics",
+    title: "Voicelytics",
+    links: [
+      { label: "Github", url: "#" },
+      { label: "View Project", url: "/projects/voicelytics" },
+    ],
+    imageUrl: "/projects/voicelytics.png",
+    category: "Web Development & AI Development",
+    year: 2026,
+  },
 ];
 
 export interface ProjectData {

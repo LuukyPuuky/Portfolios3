@@ -6,11 +6,19 @@ import { gsap } from "gsap";
 interface InfiniteScrollerProps {
   children: React.ReactNode;
   speed?: number; // default speed for auto-scroll
+  gapClassName?: string;
+  isPaused?: boolean;
+  hideCursor?: boolean;
+  cursorTextClassName?: string;
 }
 
 export default function InfiniteScroller({
   children,
   speed = 0.5,
+  gapClassName = "gap-12",
+  isPaused = false,
+  hideCursor = false,
+  cursorTextClassName = "text-white",
 }: InfiniteScrollerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -56,29 +64,31 @@ export default function InfiniteScroller({
 
     const update = () => {
       if (setHeight > 0) {
-        // Apply friction to the scroll velocity
-        velocityRef.current *= 0.9;
+        if (!isPaused) {
+          // Apply friction to the scroll velocity
+          velocityRef.current *= 0.9;
 
-        // When velocity drops below a tiny threshold, clamp to 0
-        // to prevent endless micro-movements processing
-        if (Math.abs(velocityRef.current) < 0.01) {
-          velocityRef.current = 0;
+          // When velocity drops below a tiny threshold, clamp to 0
+          // to prevent endless micro-movements processing
+          if (Math.abs(velocityRef.current) < 0.01) {
+            velocityRef.current = 0;
+          }
+
+          const movement = speed + velocityRef.current;
+          offsetRef.current -= movement;
+
+          // Wrap logic
+          // If scrolled down enough, wrap the top element to the bottom seamlessly
+          if (offsetRef.current <= -setHeight) {
+            offsetRef.current += setHeight;
+          }
+          // If scrolled up enough, wrap the bottom sequence to the top
+          if (offsetRef.current > 0) {
+            offsetRef.current -= setHeight;
+          }
+
+          content.style.transform = `translateY(${offsetRef.current}px)`;
         }
-
-        const movement = speed + velocityRef.current;
-        offsetRef.current -= movement;
-
-        // Wrap logic
-        // If scrolled down enough, wrap the top element to the bottom seamlessly
-        if (offsetRef.current <= -setHeight) {
-          offsetRef.current += setHeight;
-        }
-        // If scrolled up enough, wrap the bottom sequence to the top
-        if (offsetRef.current > 0) {
-          offsetRef.current -= setHeight;
-        }
-
-        content.style.transform = `translateY(${offsetRef.current}px)`;
       }
 
       animationFrameId = requestAnimationFrame(update);
@@ -115,7 +125,7 @@ export default function InfiniteScroller({
       container.removeEventListener("touchstart", onTouchStart);
       container.removeEventListener("touchmove", onTouchMove);
     };
-  }, [speed]);
+  }, [isPaused, speed]);
 
   return (
     <div
@@ -132,17 +142,17 @@ export default function InfiniteScroller({
     >
       <div
         ref={contentRef}
-        className="w-full flex-col flex gap-12 will-change-transform"
+        className={`w-full flex-col flex ${gapClassName} will-change-transform`}
       >
-        <div className="flex flex-col gap-12 shrink-0">{children}</div>
-        <div className="flex flex-col gap-12 shrink-0" aria-hidden="true">
+        <div className={`flex flex-col ${gapClassName} shrink-0`}>{children}</div>
+        <div className={`flex flex-col ${gapClassName} shrink-0`} aria-hidden="true">
           {children}
         </div>
       </div>
 
       <div
         ref={cursorRef}
-        className={`fixed top-0 left-0 w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white text-xs font-bold uppercase tracking-widest pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out ${isHovering ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
+        className={`fixed top-0 left-0 w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center ${cursorTextClassName} text-xs font-bold uppercase tracking-widest pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out ${isHovering && !hideCursor ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
       >
         Scroll
       </div>

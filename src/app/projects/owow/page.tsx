@@ -129,7 +129,7 @@ const Page = () => {
               Github
             </AnimatedLink>
             <AnimatedLink
-              href="/projects/branding"
+              href="/projects/voicelytics"
               className="text-xl md:text-2xl font-medium tracking-tight hover:opacity-50 transition-opacity"
             >
               Next
