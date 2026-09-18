@@ -55,6 +55,7 @@ const Page = () => {
                 controls
                 preload="metadata"
                 className="w-full h-full object-contain"
+                muted={true}
               />
             </div>
           </InfiniteScroller>
