@@ -1,6 +1,7 @@
 import React from "react";
 import AnimatedLink from "@/components/AnimatedLink";
 import InfiniteScroller from "@/components/InfiniteScroller";
+import Stack from "@/components/Stack";
 import Image from "next/image";
 
 const Page = () => {
@@ -114,6 +115,8 @@ const Page = () => {
                   School project / Concept for client
                 </p>
               </div>
+
+              <Stack stack={["Figma"]} />
             </div>
           </div>
 

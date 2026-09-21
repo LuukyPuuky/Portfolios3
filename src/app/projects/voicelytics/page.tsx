@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import AnimatedLink from "@/components/AnimatedLink";
 import InfiniteScroller from "@/components/InfiniteScroller";
+import Stack from "@/components/Stack";
 
 const GALLERY_IMAGES = [
   { src: "/voicelytics-search.png", alt: "Voicelytics conversations search" },
@@ -171,11 +172,9 @@ const Page = () => {
                   Work
                 </h3>
                 <ul className="space-y-1 font-bold text-sm md:text-base ">
-                  <li>Next.js / React / TypeScript / Tailwind</li>
-                  <li>Voice Agent (Python, Pipecat)</li>
-                  <li>Observability (Langfuse, OpenTelemetry)</li>
-                  <li>Cloud Infrastructure (AWS, Terraform)</li>
-                  <li>AI Integration (LLMs, Real-time Voice Processing)</li>
+                  <li>Voice Agent</li>
+                  <li>Observability</li>  
+                  <li>AI Integration</li>
                 </ul>
               </div>
 
@@ -187,18 +186,24 @@ const Page = () => {
                   School Project / Concept for client
                 </p>
               </div>
+
+              <Stack
+                stack={[
+                  "Next",
+                  "Typescript",
+                  "Python",
+                  "Pipecat",
+                  "Langfuse",
+                  "AWS",
+                  "ElevenLabs",
+                ]}
+              />
             </div>
           </div>
 
           {/* Bottom */}
-          <div className="flex justify-between items-end mt-16">
-            <AnimatedLink
-              href="#"
-              className="text-xl md:text-2xl font-medium tracking-tight hover:opacity-50 transition-opacity"
-              target="_blank"
-            >
-              Github
-            </AnimatedLink>
+          <div className="flex justify-end items-end mt-16">
+            
             <AnimatedLink
               href="/projects/branding"
               className="text-xl md:text-2xl font-medium tracking-tight hover:opacity-50 transition-opacity"
