@@ -52,6 +52,17 @@ const PROJECTS: Projects[] = [
     category: "Web Development & AI Development",
     year: 2026,
   },
+  {
+    id: "vandevoorttuinen",
+    title: "Van de Voort Tuinen",
+    links: [
+      { label: "Website", url: "https://vandevoorttuinen.nl/" },
+      { label: "View Project", url: "/projects/vandevoorttuinen" },
+    ],
+    imageUrl: "/projects/vandevoorttuinen.png",
+    category: "Web Development",
+    year: 2026,
+  },
 ];
 
 export interface ProjectData {

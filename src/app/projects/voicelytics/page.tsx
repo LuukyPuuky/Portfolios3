@@ -205,7 +205,7 @@ const Page = () => {
           <div className="flex justify-end items-end mt-16">
             
             <AnimatedLink
-              href="/projects/branding"
+              href="/projects/vandevoorttuinen"
               className="text-xl md:text-2xl font-medium tracking-tight hover:opacity-50 transition-opacity"
             >
               Next
