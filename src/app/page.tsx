@@ -38,11 +38,11 @@ export default function Home() {
         </div>
       </section>
       <section
-        className="relative w-full h-screen bg-linear-to-bl from-black to-primary overflow-hidden  md:flex-row"
+        className="relative w-full min-h-screen pt-20 pb-16 bg-linear-to-bl from-black to-primary"
         id="work"
       >
         <div
-          className={` mt-20 flex items-center justify-center  bg-transparent text-4xl text-white ${avantt.className}`}
+          className={`flex items-center justify-center bg-transparent text-4xl text-white ${avantt.className}`}
         >
           My Work
         </div>
